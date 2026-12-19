@@ -66,7 +66,7 @@ def _sync_prompt(tool_name: str, arguments: dict, reason: str) -> bool:
 
         logger.error('Failed to read from TTY/CON stream', error=str(e))
 
-        console.print('[red]❌ Direct console reader failed. Defaulting to DENIME.[/red]')
+        console.print('[red]❌ Direct console reader failed. Defaulting to DENY.[/red]')
 
         return False
 
