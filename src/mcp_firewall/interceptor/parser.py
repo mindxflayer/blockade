@@ -49,6 +49,8 @@ async def intercept_request(request: dict) -> Tuple[bool, str, dict]:
         params = request.get('params') or {}
 
         tool_name = params.get('name')
+        if req_id in _pending_requests:
+            _pending_requests[req_id]['tool_name'] = tool_name
 
         arguments = params.get('arguments', {})
 
