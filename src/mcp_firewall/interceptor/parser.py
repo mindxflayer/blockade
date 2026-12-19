@@ -320,7 +320,7 @@ async def intercept_response(req_info: dict | None, response: dict) -> dict:
 
                     
 
-                if res_verdict.risk_tier == 'high' and ('injection' in res_verdict.flags or 'exfiltration' in res_verdict.flags):
+                if res_verdict.risk_tier == 'high' and ('prompt_injection' in res_verdict.flags or 'exfiltration' in res_verdict.flags):
 
                     logger.error('Prompt injection or malicious payload detected in tool result!', tool=tool_name, reason=res_verdict.reasoning)
 
