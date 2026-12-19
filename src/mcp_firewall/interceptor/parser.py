@@ -292,7 +292,7 @@ async def intercept_response(req_info: dict | None, response: dict) -> dict:
 
         risk_tier = req_info.get('risk_tier', 'low')
 
-        tool_name = req_info.get('tool_name', 'unknown')
+        tool_name = req_info.get('tool_name') or 'unknown'
 
         judge_results = os.getenv('JUDGE_RESULTS', 'false').lower() == 'true'
 
