@@ -248,7 +248,7 @@ async def run_stdio_proxy(cmd: str, args: List[str], interceptor_fn: Callable[[d
 
                 message = json.loads(line_decoded)
 
-                if isinstance(message, dict) and 'id' in message:
+                if isinstance(message, dict) and 'id' in message and 'method' not in message:
 
                     resp_id = message['id']
 
