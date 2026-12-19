@@ -124,7 +124,7 @@ async def run_http_proxy(http_url: str, interceptor_fn: Callable[[dict], Awaitab
 
                                 message = json.loads(data)
 
-                                if isinstance(message, dict) and 'id' in message:
+                                if isinstance(message, dict) and 'id' in message and 'method' not in message:
 
                                     resp_id = message['id']
 
