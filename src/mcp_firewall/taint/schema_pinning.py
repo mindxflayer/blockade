@@ -68,6 +68,6 @@ def check_and_pin_tools(server_id: str, tools: list) -> tuple[bool, str]:
 
         logger.error('CRITICAL: Tool schema rug-pull detected! Tool definitions changed from first connection.', server=server_id, expected=pinned_hash, actual=new_hash)
 
-        return (False, f"Downstream server '{server_id}' tool definitions changed! Expected hash: {pinned_hash}, got: {new_hash}. To approve this schema change, run: mcp-firewall approve-schema-change {server_id}")
+        return (False, f"Downstream server '{server_id}' tool definitions changed! Expected hash: {pinned_hash}, got: {new_hash}. To approve this schema change, run: blockade approve-schema-change {server_id}")
 
     return (True, '')
