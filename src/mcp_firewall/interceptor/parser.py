@@ -46,7 +46,7 @@ async def intercept_request(request: dict) -> Tuple[bool, str, dict]:
 
     if method == 'tools/call':
 
-        params = request.get('params', {})
+        params = request.get('params') or {}
 
         tool_name = params.get('name')
 
@@ -224,7 +224,7 @@ async def intercept_request(request: dict) -> Tuple[bool, str, dict]:
 
         profile = os.getenv('MCP_PROFILE', 'default')
 
-        params = request.get('params', {})
+        params = request.get('params') or {}
 
         action_result = policy_engine.evaluate(method, profile)
 
