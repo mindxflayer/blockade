@@ -140,7 +140,7 @@ class AuditLogger:
 
 
 
-    def _redact_secrets(self, data: Any, parent_key: str = None) -> Any:
+    def _redact_secrets(self, data: Any, parent_key: Optional[str] = None) -> Any:
 
         if isinstance(data, dict):
 
