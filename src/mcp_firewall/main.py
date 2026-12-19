@@ -10,15 +10,13 @@ import argparse
 
 import asyncio
 
-from dotenv import load_dotenv
-
-from mcp_firewall.proxy.stdio import run_stdio_proxy
-
-from mcp_firewall.interceptor.parser import intercept_request
+from dotenv import load_dotenv, find_dotenv
 
 logger = structlog.get_logger()
 
-load_dotenv()
+load_dotenv(find_dotenv(usecwd=True))
+
+load_dotenv(os.path.expanduser('~/.config/blockade/config.env'))
 
 ASCII_LOGO = r"""
  ██████╗ ██╗      ██████╗  ██████╗██╗  ██╗ █████╗ ██████╗ ███████╗
