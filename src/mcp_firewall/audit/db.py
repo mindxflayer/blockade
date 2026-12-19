@@ -154,7 +154,7 @@ class AuditLogger:
 
             for pattern in self.SECRET_PATTERNS:
 
-                if pattern.match(data):
+                if pattern.search(data):
 
                     return '[REDACTED_PATTERN]'
 
