@@ -102,7 +102,7 @@ class AuditLogger:
 
             
 
-        timestamp = datetime.utcnow().isoformat()
+        timestamp = datetime.now(timezone.utc).isoformat()
 
         approved_val = None
 
